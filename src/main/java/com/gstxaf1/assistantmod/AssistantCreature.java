@@ -50,7 +50,10 @@ public class AssistantCreature extends EntityCreature {
     @Override public void onDeath(net.minecraft.util.DamageSource source) {
         super.onDeath(source);
         if (!world.isRemote && getVariant() >= 18 && getVariant() < 20) {
-            if (AssistantMod.BOSS_KEYS[getVariant()-18] != null) entityDropItem(new net.minecraft.item.ItemStack(AssistantMod.BOSS_KEYS[getVariant()-18]), 0.0F);
+            int bossIndex=getVariant()-18;
+            if (AssistantMod.BOSS_KEYS[bossIndex] != null) entityDropItem(new net.minecraft.item.ItemStack(AssistantMod.BOSS_KEYS[bossIndex]), 0.0F);
+            net.minecraft.util.math.BlockPos chestPos=getPosition();
+            if (world.isAirBlock(chestPos) && AssistantMod.BOSS_CHESTS[bossIndex] != null) world.setBlockState(chestPos, AssistantMod.BOSS_CHESTS[bossIndex].getDefaultState());
             for (net.minecraft.entity.player.EntityPlayer player : world.getEntitiesWithinAABB(net.minecraft.entity.player.EntityPlayer.class, getEntityBoundingBox().grow(24.0D))) {
                 player.sendMessage(new TextComponentString(getVariant() == 18 ? "§6İlk Bossunu Yendin!" : "§cOHA AMA YA!"));
             }
