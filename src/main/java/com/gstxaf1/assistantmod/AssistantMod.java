@@ -30,8 +30,12 @@ public class AssistantMod {
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<net.minecraft.block.Block> event) {
-        BOSS_CHESTS[0] = new BlockBossChest(0).setRegistryName(MODID, "chest_black_guardian").setUnlocalizedName(MODID + ".chest_black_guardian");
-        BOSS_CHESTS[1] = new BlockBossChest(1).setRegistryName(MODID, "chest_ancient_horror").setUnlocalizedName(MODID + ".chest_ancient_horror");
+        BOSS_CHESTS[0] = new BlockBossChest(0);
+        BOSS_CHESTS[0].setRegistryName(MODID, "chest_black_guardian");
+        BOSS_CHESTS[0].setUnlocalizedName(MODID + ".chest_black_guardian");
+        BOSS_CHESTS[1] = new BlockBossChest(1);
+        BOSS_CHESTS[1].setRegistryName(MODID, "chest_ancient_horror");
+        BOSS_CHESTS[1].setUnlocalizedName(MODID + ".chest_ancient_horror");
         event.getRegistry().registerAll(BOSS_CHESTS);
     }
 
@@ -39,8 +43,12 @@ public class AssistantMod {
     public static void registerItems(RegistryEvent.Register<Item> event) {
         GUIDEBOOK = new ItemGuidebook().setRegistryName(MODID, "guidebook").setUnlocalizedName(MODID + ".guidebook").setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         event.getRegistry().register(GUIDEBOOK);
-        BOSS_KEYS[0] = new ItemBossKey(0).setRegistryName(MODID, "key_black_guardian").setUnlocalizedName(MODID + ".key_black_guardian");
-        BOSS_KEYS[1] = new ItemBossKey(1).setRegistryName(MODID, "key_ancient_horror").setUnlocalizedName(MODID + ".key_ancient_horror");
+        BOSS_KEYS[0] = new ItemBossKey(0);
+        BOSS_KEYS[0].setRegistryName(MODID, "key_black_guardian");
+        BOSS_KEYS[0].setUnlocalizedName(MODID + ".key_black_guardian");
+        BOSS_KEYS[1] = new ItemBossKey(1);
+        BOSS_KEYS[1].setRegistryName(MODID, "key_ancient_horror");
+        BOSS_KEYS[1].setUnlocalizedName(MODID + ".key_ancient_horror");
         event.getRegistry().register(BOSS_KEYS[0]);
         event.getRegistry().register(BOSS_KEYS[1]);
         for (BlockBossChest chest : BOSS_CHESTS) event.getRegistry().register(new net.minecraft.item.ItemBlock(chest).setRegistryName(chest.getRegistryName()).setUnlocalizedName(chest.getUnlocalizedName()));
