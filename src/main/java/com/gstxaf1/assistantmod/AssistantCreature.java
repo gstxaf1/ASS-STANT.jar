@@ -28,11 +28,11 @@ public class AssistantCreature extends EntityCreature {
         super.applyEntityAttributes();
         getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 100.0D : 16.0D + (getVariant() % 5) * 3.0D);
         getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(getVariant() >= 20 ? 0.28D : 0.22D + (getVariant() % 4) * 0.025D);
-        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(variant >= 18 && variant < 20 ? 10.0D : 2.0D + (getVariant() % 6));
+        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 10.0D : 2.0D + (getVariant() % 6));
     }
     @Override public void onLivingUpdate() {
         super.onLivingUpdate();
-        if (!world.isRemote && variant >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
+        if (!world.isRemote && getVariant() >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
         if (!world.isRemote && ticksExisted % 240 == 0 && variant >= 20) {
             EntityPlayer p = world.getClosestPlayerToEntity(this, 10.0D);
             if (p != null && p.getHealth() < p.getMaxHealth()) p.heal(1.0F);
@@ -41,6 +41,15 @@ public class AssistantCreature extends EntityCreature {
     @Override public boolean getCanSpawnHere() { return super.getCanSpawnHere() && (variant >= 20 || world.getDifficulty() != net.minecraft.world.EnumDifficulty.PEACEFUL); }
     @Override public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) { super.writeEntityToNBT(tag); tag.setInteger("AssistantVariant", getVariant()); }
     @Override public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) { super.readEntityFromNBT(tag); setVariant(tag.getInteger("AssistantVariant")); }
+    @Override public void onDeath(net.minecraft.util.DamageSource source) {
+        super.onDeath(source);
+        if (!world.isRemote && getVariant() >= 18 && getVariant() < 20) {
+            if (AssistantMod.BOSS_KEYS[getVariant()-18] != null) entityDropItem(new net.minecraft.item.ItemStack(AssistantMod.BOSS_KEYS[getVariant()-18]), 0.0F);
+            for (net.minecraft.entity.player.EntityPlayer player : world.getEntitiesWithinAABB(net.minecraft.entity.player.EntityPlayer.class, getEntityBoundingBox().grow(24.0D))) {
+                player.sendMessage(new TextComponentString(getVariant() == 18 ? "§6İlk Bossunu Yendin!" : "§cOHA AMA YA!"));
+            }
+        }
+    }
     @Override public boolean isAIDisabled() { return super.isAIDisabled(); }
     @Override public boolean canBeLeashedTo(EntityPlayer player) { return variant >= 20; }
     @Override public boolean processInteract(EntityPlayer player, net.minecraft.util.EnumHand hand) {
