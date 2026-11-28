@@ -27,7 +27,7 @@ public class AssistantWorldGen implements IWorldGenerator {
         if(te instanceof net.minecraft.tileentity.TileEntityChest) {
             net.minecraft.tileentity.TileEntityChest c=(net.minecraft.tileentity.TileEntityChest)te;
             c.setInventorySlotContents(0,new ItemStack(net.minecraft.init.Items.BREAD,2+random.nextInt(3)));
-            c.setInventorySlotContents(1,new ItemStack(net.minecraft.init.Items.TORCH,4+random.nextInt(5)));
+            c.setInventorySlotContents(1,new ItemStack(Blocks.TORCH,4+random.nextInt(5)));
             c.setInventorySlotContents(2,new ItemStack(net.minecraft.init.Items.IRON_INGOT,1+random.nextInt(2)));
             if(random.nextBoolean()) c.setInventorySlotContents(3,new ItemStack(net.minecraft.init.Items.COOKED_BEEF,2));
         }
@@ -50,13 +50,13 @@ public class AssistantWorldGen implements IWorldGenerator {
         @Override public boolean generate(World world,Random random,BlockPos p) {
             for(int y=0;y<12;y++) {
                 for(int[] corner:new int[][]{{0,0},{4,0},{0,4},{4,4}})
-                    world.setBlockState(p.add(corner[0],y,corner[1]),Blocks.OAK_LOG.getDefaultState(),2);
+                    world.setBlockState(p.add(corner[0],y,corner[1]),Blocks.LOG.getStateFromMeta(0),2);
                 if(y==0) for(int x=0;x<=4;x++) for(int z=0;z<=4;z++)
                     world.setBlockState(p.add(x,y,z),Blocks.COBBLESTONE.getDefaultState(),2);
                 if(y==10) for(int x=0;x<=4;x++) for(int z=0;z<=4;z++)
                     if(x==0||x==4||z==0||z==4) world.setBlockState(p.add(x,y,z),Blocks.OAK_FENCE.getDefaultState(),2);
                 if(y==11) for(int x=0;x<=4;x++) for(int z=0;z<=4;z++)
-                    world.setBlockState(p.add(x,y,z),Blocks.OAK_PLANKS.getDefaultState(),2);
+                    world.setBlockState(p.add(x,y,z),Blocks.PLANKS.getStateFromMeta(0),2);
             }
             chest(world,p.add(2,12,2),random);
             return true;
@@ -69,7 +69,7 @@ public class AssistantWorldGen implements IWorldGenerator {
                 if(x==0||x==8||z==0||z==8) world.setBlockState(p.add(x,1,z),Blocks.OAK_FENCE.getDefaultState(),2);
             }
             for(int x=2;x<7;x++) for(int z=2;z<7;z++) {
-                world.setBlockState(p.add(x,1,z),Blocks.OAK_PLANKS.getDefaultState(),2);
+                world.setBlockState(p.add(x,1,z),Blocks.PLANKS.getStateFromMeta(0),2);
                 if(x==2||x==6||z==2||z==6) world.setBlockState(p.add(x,2,z),Blocks.COBBLESTONE.getDefaultState(),2);
             }
             world.setBlockToAir(p.add(4,2,2)); world.setBlockToAir(p.add(4,2,6));
