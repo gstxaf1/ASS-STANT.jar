@@ -11,7 +11,13 @@ import net.minecraft.world.World;
 public class AssistantCreature extends EntityCreature {
     private static final net.minecraft.network.datasync.DataParameter<Integer> VARIANT = net.minecraft.network.datasync.EntityDataManager.createKey(AssistantCreature.class, net.minecraft.network.datasync.DataSerializers.VARINT);
     public AssistantCreature(World world) { super(world); setSize(0.6F, 1.8F); }
-    public void setVariant(int value) { dataManager.set(VARIANT, Math.max(0, Math.min(39, value))); }
+    public void setVariant(int value) {
+        dataManager.set(VARIANT, Math.max(0, Math.min(39, value)));
+        getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 100.0D : 16.0D + (getVariant() % 5) * 3.0D);
+        getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(getVariant() >= 20 ? 0.28D : 0.22D + (getVariant() % 4) * 0.025D);
+        getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 10.0D : 2.0D + (getVariant() % 6));
+        setHealth(getMaxHealth());
+    }
     public int getVariant() { return dataManager.get(VARIANT); }
     @Override protected void entityInit() { super.entityInit(); dataManager.register(VARIANT, 0); }
     @Override protected void initEntityAI() {
@@ -33,12 +39,12 @@ public class AssistantCreature extends EntityCreature {
     @Override public void onLivingUpdate() {
         super.onLivingUpdate();
         if (!world.isRemote && getVariant() >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
-        if (!world.isRemote && ticksExisted % 240 == 0 && variant >= 20) {
+        if (!world.isRemote && ticksExisted % 240 == 0 && getVariant() >= 20) {
             EntityPlayer p = world.getClosestPlayerToEntity(this, 10.0D);
             if (p != null && p.getHealth() < p.getMaxHealth()) p.heal(1.0F);
         }
     }
-    @Override public boolean getCanSpawnHere() { return super.getCanSpawnHere() && (variant >= 20 || world.getDifficulty() != net.minecraft.world.EnumDifficulty.PEACEFUL); }
+    @Override public boolean getCanSpawnHere() { return super.getCanSpawnHere() && (getVariant() >= 20 || world.getDifficulty() != net.minecraft.world.EnumDifficulty.PEACEFUL); }
     @Override public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) { super.writeEntityToNBT(tag); tag.setInteger("AssistantVariant", getVariant()); }
     @Override public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) { super.readEntityFromNBT(tag); setVariant(tag.getInteger("AssistantVariant")); }
     @Override public void onDeath(net.minecraft.util.DamageSource source) {
@@ -51,9 +57,9 @@ public class AssistantCreature extends EntityCreature {
         }
     }
     @Override public boolean isAIDisabled() { return super.isAIDisabled(); }
-    @Override public boolean canBeLeashedTo(EntityPlayer player) { return variant >= 20; }
+    @Override public boolean canBeLeashedTo(EntityPlayer player) { return getVariant() >= 20; }
     @Override public boolean processInteract(EntityPlayer player, net.minecraft.util.EnumHand hand) {
-        if (variant >= 20 && !world.isRemote) player.sendMessage(new TextComponentString("§b" + AssistantMod.ANGEL_NAMES[getVariant() - 20] + " §7yanında. Sana yardım edecek."));
+        if (getVariant() >= 20 && !world.isRemote) player.sendMessage(new TextComponentString("§b" + AssistantMod.ANGEL_NAMES[getVariant() - 20] + " §7yanında. Sana yardım edecek."));
         return super.processInteract(player, hand);
     }
 }
