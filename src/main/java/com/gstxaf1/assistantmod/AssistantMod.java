@@ -69,6 +69,7 @@ public class AssistantMod {
 
     @Mod.EventHandler
     public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent event) {
+        AssistantConfig.load(event.getSuggestedConfigurationFile());
         GameRegistry.registerWorldGenerator(new AssistantWorldGen(), 5);
     }
 
