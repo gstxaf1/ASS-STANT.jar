@@ -45,12 +45,12 @@ public class AssistantCreature extends EntityCreature {
             getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.42D);
             getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(16.0D);
             setCustomNameTag(AssistantMod.MONSTER_NAMES[getVariant()] + " — 2. AŞAMA");
-            world.playSound(null, getPosition(), net.minecraft.init.SoundEvents.ENTITY_ENDERDRAGON_GROWL, net.minecraft.util.SoundCategory.HOSTILE, 1.0F, 0.8F);
+            world.playSound(null, getPosition(), net.minecraft.init.SoundEvents.ENTITY_ENDERDRAGON_GROWL, net.minecraft.util.SoundCategory.HOSTILE, AssistantConfig.HORROR_SOUND_VOLUME, 0.8F);
             for (EntityPlayer player : world.getEntitiesWithinAABB(EntityPlayer.class, getEntityBoundingBox().grow(32.0D)))
                 player.sendMessage(new TextComponentString("§4§lBOSS DÖNÜŞÜM GEÇİRDİ! §cİkinci aşama başladı!"));
         }
         if (!world.isRemote && getVariant() >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
-        if (!world.isRemote && ticksExisted % 240 == 0 && getVariant() >= 20) {
+        if (!world.isRemote && ticksExisted % 240 == 0 && getVariant() >= 20 && AssistantConfig.ANGEL_HEALING_ENABLED) {
             EntityPlayer p = world.getClosestPlayerToEntity(this, 10.0D);
             if (p != null && p.getHealth() < p.getMaxHealth()) p.heal(1.0F);
         }
