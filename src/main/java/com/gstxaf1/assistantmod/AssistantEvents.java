@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public class AssistantEvents {
     @SubscribeEvent
     public static void onWorldTick(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.world.isRemote || event.world.provider.getDimension()!=0) return;
+        if (event.phase != TickEvent.Phase.END || event.world.isRemote || event.world.provider.getDimension()!=0 || !AssistantConfig.HORROR_EVENTS_ENABLED) return;
         if (event.world.getTotalWorldTime()%40L!=0L) return;
         long day=event.world.getWorldTime()/24000L;
         long time=event.world.getWorldTime()%24000L;
