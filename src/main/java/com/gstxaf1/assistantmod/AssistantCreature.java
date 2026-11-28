@@ -9,6 +9,7 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.World;
 
 public class AssistantCreature extends EntityCreature {
+    private boolean phaseTwo = false;
     private static final net.minecraft.network.datasync.DataParameter<Integer> VARIANT = net.minecraft.network.datasync.EntityDataManager.createKey(AssistantCreature.class, net.minecraft.network.datasync.DataSerializers.VARINT);
     public AssistantCreature(World world) { super(world); setSize(0.6F, 1.8F); }
     public void setVariant(int value) {
@@ -38,6 +39,15 @@ public class AssistantCreature extends EntityCreature {
     }
     @Override public void onLivingUpdate() {
         super.onLivingUpdate();
+        if (!world.isRemote && getVariant() >= 18 && getVariant() < 20 && !phaseTwo && getHealth() <= getMaxHealth()*0.5F) {
+            phaseTwo=true;
+            getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.42D);
+            getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(16.0D);
+            setCustomNameTag(AssistantMod.MONSTER_NAMES[getVariant()] + " — 2. AŞAMA");
+            world.playSound(null, getPosition(), net.minecraft.init.SoundEvents.ENTITY_ENDERDRAGON_GROWL, net.minecraft.util.SoundCategory.HOSTILE, 1.0F, 0.8F);
+            for (EntityPlayer player : world.getEntitiesWithinAABB(EntityPlayer.class, getEntityBoundingBox().grow(32.0D)))
+                player.sendMessage(new TextComponentString("§4§lBOSS DÖNÜŞÜM GEÇİRDİ! §cİkinci aşama başladı!"));
+        }
         if (!world.isRemote && getVariant() >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
         if (!world.isRemote && ticksExisted % 240 == 0 && getVariant() >= 20) {
             EntityPlayer p = world.getClosestPlayerToEntity(this, 10.0D);
@@ -45,8 +55,8 @@ public class AssistantCreature extends EntityCreature {
         }
     }
     @Override public boolean getCanSpawnHere() { return super.getCanSpawnHere() && (getVariant() >= 20 || world.getDifficulty() != net.minecraft.world.EnumDifficulty.PEACEFUL); }
-    @Override public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) { super.writeEntityToNBT(tag); tag.setInteger("AssistantVariant", getVariant()); }
-    @Override public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) { super.readEntityFromNBT(tag); setVariant(tag.getInteger("AssistantVariant")); }
+    @Override public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) { super.writeEntityToNBT(tag); tag.setInteger("AssistantVariant", getVariant()); tag.setBoolean("AssistantPhaseTwo", phaseTwo); }
+    @Override public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) { super.readEntityFromNBT(tag); setVariant(tag.getInteger("AssistantVariant")); phaseTwo=tag.getBoolean("AssistantPhaseTwo"); }
     @Override public void onDeath(net.minecraft.util.DamageSource source) {
         super.onDeath(source);
         if (!world.isRemote && getVariant() >= 18 && getVariant() < 20) {
