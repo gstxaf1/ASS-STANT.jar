@@ -52,6 +52,12 @@ public class AssistantMod {
             .build());
     }
 
+    @net.minecraftforge.fml.common.SidedProxy(clientSide = "com.gstxaf1.assistantmod.ClientProxy", serverSide = "com.gstxaf1.assistantmod.CommonProxy")
+    public static CommonProxy proxy;
+
+    @Mod.EventHandler
+    public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event) { proxy.registerRenderers(); }
+
     @Mod.EventHandler
     public void preInit(net.minecraftforge.fml.common.event.FMLPreInitializationEvent event) {
         GameRegistry.registerWorldGenerator(new AssistantWorldGen(), 5);
