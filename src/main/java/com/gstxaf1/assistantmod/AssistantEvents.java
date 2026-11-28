@@ -18,7 +18,7 @@ public class AssistantEvents {
         long time=event.world.getWorldTime()%24000L;
         if (time<13000L || time>23000L) return;
         for (EntityPlayer player : event.world.playerEntities) {
-            if (player.isDead || event.world.rand.nextInt(day>=2 ? 260 : 520)==0) {
+            if (player.isDead || event.world.rand.nextInt(day>=2 ? AssistantConfig.LATE_EVENT_CHANCE : AssistantConfig.NORMAL_EVENT_CHANCE)==0) {
                 if (player.isDead) continue;
                 int variant;
                 if (day>=2 && event.world.rand.nextInt(7)==0) variant=18+event.world.rand.nextInt(2);
