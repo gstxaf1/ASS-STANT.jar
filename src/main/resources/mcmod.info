@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "assistantmod",
+    "name": "ASISTANT.jar",
+    "description": "A mysterious horror and exploration adventure.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["gstxaf1"],
+    "credits": "Created with the community",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
