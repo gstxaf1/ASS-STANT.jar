@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,10 +21,20 @@ jobs:
         with:
           gradle-version: '4.10.3'
       - name: Build mod
-        run: gradle --no-daemon build
-      - name: Upload mod JAR
+        run: gradle --no-daemon clean build
+      - name: Upload mod JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: ASISTANT-1.12.2
           path: build/libs/*.jar
           if-no-files-found: error
+      - name: Publish downloadable JAR release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: ASISTANT.jar 1.12.2 build ${{ github.run_number }}
+          body: |
+            Automatically built Minecraft Forge 1.12.2 mod.
+            Java 8 / Forge 14.23.5.2860.
+          files: build/libs/*.jar
+          make_latest: true
