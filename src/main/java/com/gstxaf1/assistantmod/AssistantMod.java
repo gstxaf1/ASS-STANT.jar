@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 public class AssistantMod {
     public static final String MODID = "assistantmod";
     public static final String NAME = "ASISTANT.jar";
-    public static final String VERSION = "0.2.0";
+    public static final String VERSION = "0.3.0";
     public static final String[] MONSTER_NAMES = {
         "Golge", "Fisilti", "Avci", "Sinsi", "Kuklaci", "Yankici", "Kor", "Sis", "Takipci", "Bekci",
         "Parazit", "Kabus", "Curuk", "Gececi", "Kirik", "Solgun", "Hizli", "Devriye", "Kara Muhafiz", "Kadim Korku"
@@ -25,11 +25,16 @@ public class AssistantMod {
         "Safak", "Parilti", "Muhafiz", "Yol Gosterici", "Dost", "Arinma", "Huzur", "Kanat", "Seraph", "Basmelek"
     };
     public static Item GUIDEBOOK;
+    public static final ItemBossKey[] BOSS_KEYS = new ItemBossKey[2];
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         GUIDEBOOK = new ItemGuidebook().setRegistryName(MODID, "guidebook").setUnlocalizedName(MODID + ".guidebook").setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         event.getRegistry().register(GUIDEBOOK);
+        BOSS_KEYS[0] = new ItemBossKey(0).setRegistryName(MODID, "key_black_guardian").setUnlocalizedName(MODID + ".key_black_guardian");
+        BOSS_KEYS[1] = new ItemBossKey(1).setRegistryName(MODID, "key_ancient_horror").setUnlocalizedName(MODID + ".key_ancient_horror");
+        event.getRegistry().register(BOSS_KEYS[0]);
+        event.getRegistry().register(BOSS_KEYS[1]);
         for (int i=0;i<40;i++) {
             String key = i < 20 ? "egg_" + String.format("%02d", i+1) + "_" + MONSTER_NAMES[i].toLowerCase().replace(' ','_') :
                 "egg_" + String.format("%02d", i+1) + "_" + ANGEL_NAMES[i-20].toLowerCase().replace(' ','_');
