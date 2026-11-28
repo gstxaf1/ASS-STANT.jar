@@ -37,7 +37,7 @@ public class AssistantWorldGen implements IWorldGenerator {
             for(int x=0;x<7;x++) for(int z=0;z<7;z++) {
                 world.setBlockState(p.add(x,0,z),Blocks.COBBLESTONE.getDefaultState(),2);
                 for(int y=1;y<4;y++) if(x==0||x==6||z==0||z==6)
-                    world.setBlockState(p.add(x,y,z),(random.nextInt(5)==0?Blocks.MOSSY_COBBLESTONE:Blocks.OAK_PLANKS).getDefaultState(),2);
+                    world.setBlockState(p.add(x,y,z),(random.nextInt(5)==0?Blocks.MOSSY_COBBLESTONE:Blocks.PLANKS).getDefaultState(),2);
             }
             for(int x=0;x<7;x++) for(int z=0;z<7;z++) if(x==0||x==6||z==0||z==6)
                 world.setBlockState(p.add(x,4,z),Blocks.OAK_STAIRS.getDefaultState(),2);
