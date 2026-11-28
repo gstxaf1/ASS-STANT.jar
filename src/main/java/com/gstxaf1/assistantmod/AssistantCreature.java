@@ -33,6 +33,7 @@ public class AssistantCreature extends EntityCreature {
     }
     @Override protected void applyEntityAttributes() {
         super.applyEntityAttributes();
+        getAttributeMap().registerAttribute(SharedMonsterAttributes.ATTACK_DAMAGE);
         getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 100.0D : 16.0D + (getVariant() % 5) * 3.0D);
         getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(getVariant() >= 20 ? 0.28D : 0.22D + (getVariant() % 4) * 0.025D);
         getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(getVariant() >= 18 && getVariant() < 20 ? 10.0D : 2.0D + (getVariant() % 6));
