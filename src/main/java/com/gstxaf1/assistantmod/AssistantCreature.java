@@ -29,7 +29,7 @@ public class AssistantCreature extends EntityCreature {
         tasks.addTask(4, new EntityAIWatchClosest(this, EntityPlayer.class, 12.0F));
         tasks.addTask(5, new EntityAILookIdle(this));
         targetTasks.addTask(1, new EntityAIHurtByTarget(this, false));
-        if (getVariant() < 20) targetTasks.addTask(2, new EntityAINearestAttackableTarget<EntityPlayer>(this, EntityPlayer.class, true));
+
     }
     @Override protected void applyEntityAttributes() {
         super.applyEntityAttributes();
@@ -48,6 +48,10 @@ public class AssistantCreature extends EntityCreature {
             world.playSound(null, getPosition(), net.minecraft.init.SoundEvents.ENTITY_ENDERDRAGON_GROWL, net.minecraft.util.SoundCategory.HOSTILE, AssistantConfig.HORROR_SOUND_VOLUME, 0.8F);
             for (EntityPlayer player : world.getEntitiesWithinAABB(EntityPlayer.class, getEntityBoundingBox().grow(32.0D)))
                 player.sendMessage(new TextComponentString("§4§lBOSS DÖNÜŞÜM GEÇİRDİ! §cİkinci aşama başladı!"));
+        }
+        if (!world.isRemote && getVariant() < 20 && getAttackTarget() == null) {
+            EntityPlayer target=world.getNearestPlayerToEntity(this, 16.0D);
+            if (target!=null) setAttackTarget(target);
         }
         if (!world.isRemote && getVariant() >= 20 && getAttackTarget() instanceof EntityPlayer) setAttackTarget(null);
         if (!world.isRemote && ticksExisted % 240 == 0 && getVariant() >= 20 && AssistantConfig.ANGEL_HEALING_ENABLED) {
