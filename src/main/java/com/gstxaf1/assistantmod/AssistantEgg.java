@@ -24,6 +24,7 @@ public class AssistantEgg extends Item {
     private void spawn(World world, EntityPlayer player, BlockPos pos, ItemStack stack) {
         AssistantCreature creature=new AssistantCreature(world);
         creature.setVariant(variant);
+        creature.setCustomNameTag(variant < 20 ? AssistantMod.MONSTER_NAMES[variant] : AssistantMod.ANGEL_NAMES[variant-20]);
         creature.setPosition(pos.getX()+0.5D,pos.getY(),pos.getZ()+0.5D);
         if (world.getCollisionBoxes(creature, creature.getEntityBoundingBox()).isEmpty() && world.spawnEntity(creature)) {
             if (!player.capabilities.isCreativeMode) stack.shrink(1);
